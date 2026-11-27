@@ -99,6 +99,7 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,
 .offer .btn{background:var(--gold);color:#fff}
 .offer .btn:hover{background:#c49d55}
 .offer a.alt{display:inline-block;margin-top:14px;color:var(--gold2);font-size:13px}
+.detail .more{font-size:13.5px;font-style:italic;color:var(--gold);margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
 .mailnote{font-size:13px;color:var(--muted);text-align:center;margin:-8px 0 22px}
 footer{text-align:center;font-size:12px;color:var(--muted);margin-top:26px}
 footer a{color:var(--muted)}
@@ -252,7 +253,7 @@ Object.keys(POS).forEach(function(k){var x=POS[k][0],y=POS[k][1],r=k==='mission'
 $('star').innerHTML=s+'</svg>';go(7);setTimeout(function(){showSphere(st.sphere||'mission',true)},500)}
 function esc(t){return String(t).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function showSphere(k,silent){var num=st.p[k],e=DATA[k][num];document.querySelectorAll('.node').forEach(function(g){g.classList.remove('act')});$('n_'+k).classList.add('act');
-$('detail').innerHTML='<div class="tag">'+NAMES[k]+' · число '+num+'</div><h3>'+esc(e.title)+'</h3><p>'+esc(e.body)+'</p><div class="pm"><div class="plus"><h4>Твоята сила</h4><ul>'+e.plus.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul></div><div class="minus"><h4>Твоят урок</h4><ul>'+e.minus.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul></div></div>';
+$('detail').innerHTML='<div class="tag">'+NAMES[k]+' · число '+num+'</div><h3>'+esc(e.title)+'</h3><p>'+esc(e.body)+'</p><div class="pm"><div class="plus"><h4>Твоята сила</h4><ul>'+e.plus.slice(0,2).map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul></div><div class="minus"><h4>Твоят урок</h4><ul>'+e.minus.slice(0,1).map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul></div></div><p class="more">В пълния разбор ще видиш как шестте ти числа работят заедно и къде е твоята реализация.</p>';
 if(!silent)$('detail').scrollIntoView({behavior:'smooth',block:'nearest'})}
 </script>
 </body>
